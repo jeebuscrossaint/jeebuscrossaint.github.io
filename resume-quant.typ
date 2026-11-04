@@ -26,9 +26,9 @@
   [2026],
 )
 - Wrote a numerical solver for Maxwell's equations in periodic structures from scratch: Fourier-basis eigenvalue problems per layer, dense complex linear algebra, and a numerically stable scattering-matrix recursion chosen over the transfer-matrix formulation precisely because the latter loses conditioning as layers accumulate.
-- Held the whole stack to measurable error bounds rather than eyeballed agreement — 1e-6 against an independent method, 1e-15 on multilayer recursion, 5e-12 on a degenerate-case reduction, unitarity to 1.000000 — and cross-validated the finished solver against two third-party implementations to #sym.approx#h(0.1em)1e-7.
+- Held the whole stack to measurable error bounds rather than eyeballed agreement — 1e-6 against an independent method, 1e-14 on multilayer recursion, $<$#h(0.1em)1e-10 on a 2D-to-1D reduction (TE and TM), unitarity to 1.000000 — and cross-validated the finished solver against two third-party implementations (TE to #sym.approx#h(0.1em)1e-7).
 - Gradient-based (Adam) optimization over high-dimensional design parameters, plus Monte-Carlo tolerance analysis quantifying how performance degrades under manufacturing noise.
-- Wrote the hot path as a CUDA kernel and benchmarked it against the project's own optimized 16-core CPU implementation: 4.8–5.8#sym.times at 92k elements, agreeing to machine precision. Read the speedup's decline with problem size as evidence the kernel was memory-bound rather than compute-bound. _Sole-author manuscript in preparation._
+- Wrote the hot path as a CUDA kernel and benchmarked it against the project's own multithreaded CPU implementation: #sym.tilde#h(0.1em)120–190#sym.times on a laptop RTX 4070, with single- and double-precision results agreeing to $<=$#h(0.1em)4.2e-5. v1.0.0 on Zenodo; sole-author JOSS submission planned for early 2027.
 
 #entry(
   [*#lnk("https://stardust.apatel.co")[Stardust]* — finding faint moving objects in noisy archival images. PyTorch, CUDA],
@@ -50,7 +50,7 @@
   [August 2025 – Present],
 )
 #sub[Supervisor: Dr. Stephen Eikenberry]
-- Estimation and signal processing on noisy experimental data: FFT sideband isolation and demodulation, Butterworth filtering, and a joint nonlinear optimization over three coupled parameters to recover complex amplitude and phase from raw interferograms — #sym.approx#h(0.1em)98% fidelity against simulated ground truth.
+- Estimation and signal processing on noisy experimental data: FFT sideband isolation and demodulation, Butterworth filtering, and a joint nonlinear optimization over three coupled parameters to recover complex amplitude and phase from raw interferograms — 97.2 ± 0.5% fidelity against simulated ground truth on a single port, 92.7 ± 1.7% across 7 ports.
 - Automated the four-instrument acquisition chain end to end, with in-loop optimization of a live objective and automatic rejection of bad frames, turning days of manual data collection into a single unattended run.
 - Own the node software for the lab's 8-telescope PolyOculus array: feedback control from a camera to mount guide pulses that cuts simulated tracking error tenfold (3.01″ #sym.arrow.r 0.29″ RMS), on Jetson Nanos I brought up on mainline Linux.
 

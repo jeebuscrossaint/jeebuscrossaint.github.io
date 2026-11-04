@@ -27,9 +27,9 @@
   [2026],
 )
 - Wrote a full rigorous coupled-wave analysis solver from scratch rather than wrapping an existing kernel: per-layer Fourier-basis eigenproblems, dense complex linear algebra, Li and Liu–Fan inverse-rule factorization, the 2D-vectorial $P dot Q$ formulation for biperiodic structures, and a Redheffer scattering-matrix recursion chosen over the transfer-matrix form for numerical stability across many layers.
-- Treated verification as a first-class feature: every layer is checked against closed-form physics, an independent method, or energy conservation — 1e-6 against the transfer-matrix method, 1e-15 on multilayer recursion, 5e-12 on a degenerate-case reduction, $Sigma$(diffraction efficiency) = 1.000000 — and the assembled solver is cross-validated against the grcwa and Stanford S#super[4] codes to #sym.approx#h(0.1em)1e-7, reproducing canonical published results (Khorasaninejad et al., _Science_ 2016; Chen et al., _Nat. Nanotechnol._ 2018).
-- Implemented Rayleigh–Sommerfeld far-field propagation as a CUDA kernel and benchmarked it honestly — against the project's own optimized 16-core CPU path, not against a naive baseline: 4.8–5.8#sym.times at 92k elements, agreeing to machine precision, with automatic CPU fallback. Diagnosed the kernel as memory-bound rather than compute-bound from the way the speedup declined as the grid grew.
-- Built the science on top of the kernel: material dispersion (Sellmeier and tabulated $n,k$), parameter sweeps, gradient-based (Adam) inverse design, Monte-Carlo tolerance analysis, a wavefront/MTF/Strehl analysis battery, and GDSII export. Python bindings and a native Qt desktop GUI over the C++ core. _Sole-author manuscript in preparation (Computer Physics Communications)._
+- Treated verification as a first-class feature: every layer is checked against closed-form physics, an independent method, or energy conservation — 1e-6 against the transfer-matrix method, 1e-14 on multilayer recursion, $<$#h(0.1em)1e-10 on a 2D-to-1D reduction (TE and TM), $Sigma$(diffraction efficiency) = 1.000000 — and the assembled solver is cross-validated against the grcwa and Stanford S#super[4] codes (TE to #sym.approx#h(0.1em)1e-7), reproducing canonical published results (Khorasaninejad et al., _Science_ 2016; Chen et al., _Nat. Nanotechnol._ 2018).
+- Implemented Rayleigh–Sommerfeld far-field propagation as a CUDA kernel and benchmarked it against the project's own multithreaded CPU path, not against a naive baseline: #sym.tilde#h(0.1em)120–190#sym.times on a laptop RTX 4070, with single- and double-precision PSFs agreeing to $<=$#h(0.1em)4.2e-5 and automatic CPU fallback.
+- Built the science on top of the kernel: material dispersion (Sellmeier and tabulated $n,k$), parameter sweeps, gradient-based (Adam) inverse design, Monte-Carlo tolerance analysis, a wavefront/MTF/Strehl analysis battery, and GDSII export. Python bindings and a native Qt desktop GUI over the C++ core. v1.0.0 archived on Zenodo; sole-author JOSS submission planned for early 2027.
 
 #entry(
   [*#lnk("https://stardust.apatel.co")[Stardust]* — archival recovery of near-Earth asteroids. PyTorch, CUDA, Python],
@@ -44,7 +44,7 @@
 )
 #sub[Supervisor: Dr. Stephen Eikenberry]
 - Built the lab's #lnk("https://github.com/jeebuscrossaint/digital-holography-automation")[data-acquisition system]: a Python stack that drives four instruments as one coordinated experiment across GPIB/VISA, RS-232 and GigE Vision, with in-loop optimization of a live objective and automatic rejection of saturated frames. Reduced a full measurement campaign from days of manual operation to a single unattended run.
-- Implemented the reduction pipeline that turns raw interferograms into physics: FFT sideband isolation and demodulation, Butterworth filtering, joint nonlinear optimization over three coupled parameters, and decomposition onto an analytic mode basis (NumPy/SciPy). Characterized at #sym.approx#h(0.1em)98% reconstruction fidelity against simulated ground truth.
+- Implemented the reduction pipeline that turns raw interferograms into physics: FFT sideband isolation and demodulation, Butterworth filtering, joint nonlinear optimization over three coupled parameters, and decomposition onto an analytic mode basis (NumPy/SciPy). Reconstruction fidelity against simulated ground truth: 97.2 ± 0.5% on a single-port sweep and 92.7 ± 1.7% on a 7-port sweep.
 - Own the node software for #lnk("https://creol.ucf.edu/astrophotonics/creol-astrophotonics-polyoculus/")[PolyOculus], a networked array of 8 telescopes: brought up mainline Linux on the array's Jetson Nanos to replace NVIDIA's end-of-life image (custom kernel, no initramfs, Ansible-managed fleet), and wrote centroid-based autoguiding to INDI mount guide pulses that cuts simulated tracking error from 3.01″ to 0.29″ RMS, plus a PI-loop piezo steering mirror holding a laser spot to 0.2 px.
 
 #entry(
@@ -61,7 +61,7 @@
 #sect[TECHNICAL SKILLS]
 *Numerical methods:* dense and complex linear algebra, eigenvalue problems, FFT and signal processing, gradient-based optimization, Monte-Carlo methods, phase retrieval and modal decomposition, error analysis and convergence testing \
 #v(-0.55em)
-*High performance:* CUDA kernel development and profiling, multicore CPU optimization, memory-bound versus compute-bound analysis, HPC cluster work, embedded Linux on NVIDIA Jetson \
+*High performance:* CUDA kernel development and profiling, multicore CPU optimization, HPC cluster work, embedded Linux on NVIDIA Jetson \
 #v(-0.55em)
 *Languages and tools:* C++ (C++23), CUDA, C, Python (NumPy, SciPy), Rust, Go; Linux, Git, CMake, Docker, Qt/PySide6, LaTeX/Typst; GPIB/VISA, RS-232, GigE Vision, FITS, GDSII
 

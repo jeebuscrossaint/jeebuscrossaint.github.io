@@ -53,13 +53,13 @@ nanopillar arrays, and stable Redheffer scattering-matrix layer recursion.</p>
 energy conservation:</p>
 <ul class=b>
 <li>RCWA against the transfer-matrix method to 1×10<sup>−6</sup>
-<li>Multilayer scattering-matrix agreement to 1×10<sup>−15</sup>
-<li>2D → 1D degenerate reduction to 5×10<sup>−12</sup>
+<li>Multilayer scattering-matrix agreement to 1×10<sup>−14</sup>
+<li>2D → 1D reduction, TE and TM, to below 1×10<sup>−10</sup>
 <li>Σ(diffraction efficiency) = 1.000000
 <li>Diffraction-limited designed focal spots at FWHM = λ<i>f</i>/<i>D</i>
 </ul>
-<p>Independently cross-validated against the grcwa and Stanford S<sup>4</sup> solvers to roughly
-1×10<sup>−7</sup>, and it reproduces canonical published metalenses (Khorasaninejad et al.,
+<p>Independently cross-validated against the grcwa and Stanford S<sup>4</sup> solvers (TE to roughly
+1×10<sup>−7</sup>), and it reproduces canonical published metalenses (Khorasaninejad et al.,
 <i>Science</i> 2016; Chen et al., <i>Nat. Nanotechnol.</i> 2018).</p>
 </section>
 <section>
@@ -75,25 +75,26 @@ fabrication-ready GDSII export.</p>
 <section>
 <h3>Performance</h3>
 <p>Rayleigh–Sommerfeld far-field propagation is implemented as a CUDA kernel and benchmarked
-against the project's own optimised 16-core CPU path: 4.8–5.8× faster at 92,000 pillars, agreeing
-to machine precision, with automatic CPU fallback. The speedup declines as the grid grows, which
-is what identified the kernel as memory-bound rather than compute-bound.</p>
+against the project's own multithreaded CPU path: roughly 120–190× faster on a laptop RTX 4070,
+with single- and double-precision PSFs agreeing to within 4.2×10<sup>−5</sup>, and automatic CPU
+fallback.</p>
 </section>
 <section>
 <h2>Numbers</h2>
 <dl>
-<dt>10⁻¹⁵
+<dt>10⁻¹⁴
 <dd><p>Multilayer scattering-matrix agreement.</p>
 <dt>1.000000
 <dd><p>Sum of diffraction efficiencies.</p>
-<dt>5.8×
-<dd><p>CUDA speedup over the optimized 16-core CPU path.</p>
-<dt>92k
-<dd><p>Pillars in the benchmark aperture.</p>
+<dt>120–190×
+<dd><p>CUDA speedup over the multithreaded CPU path (laptop RTX 4070).</p>
+<dt>4.2×10⁻⁵
+<dd><p>Largest gap between single- and double-precision PSFs.</p>
 </dl>
 
-<p><small>C++23 and CUDA, with Python bindings and a native desktop GUI. Sole-author manuscript
-in preparation for <i>Computer Physics Communications</i>.</small></p>
+<p><small>C++23 and CUDA, with Python bindings and a native desktop GUI. v1.0.0 is archived on
+Zenodo (<a href="https://doi.org/10.5281/zenodo.21891345">doi:10.5281/zenodo.21891345</a>); a
+sole-author JOSS submission is planned for early 2027.</small></p>
 </section>
 </div>
 </main>

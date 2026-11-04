@@ -67,9 +67,33 @@ comb.</p>
 </section>
 <section>
 <h3>What I work on</h3>
-<p>I contribute mount control and pointing automation for the array. An array only pays off if
-every telescope in it acquires and tracks its target without someone standing at each one, so the
-pointing has to be reliable and hands-off across the whole set.</p>
+<p>I own the telescope-node software. An array only pays off if every telescope in it acquires
+and tracks its target without someone standing at each one, so each node has to run reliably and
+hands-off across the whole set.</p>
+</section>
+<section>
+<h3>The nodes</h3>
+<p>Each of the 8 telescopes is driven by a Jetson Nano that runs its mount, guide camera and fast
+steering mirror. I brought the Nanos up on mainline Linux, replacing NVIDIA's end-of-life
+Ubuntu 18.04 image. Every node is rebuildable from one repository with Ansible, so no node's
+setup lives only on its SD card.</p>
+</section>
+<section>
+<h3>Guiding</h3>
+<p>Centroid-based autoguiding reads the star's position off the guide camera and turns it into
+guide pulses for the mount. In simulation it cuts tracking error from 3.01″ to 0.29″ RMS. A
+closed loop on the piezo fast steering mirror holds a laser spot to 0.2 px.</p>
+</section>
+<section>
+<h2>Numbers</h2>
+<dl>
+<dt>8
+<dd><p>Telescopes in the array, each on its own Jetson Nano.</p>
+<dt>0.29″
+<dd><p>Simulated RMS tracking error with guiding, down from 3.01″ unguided.</p>
+<dt>0.2 px
+<dd><p>Laser-spot hold of the closed-loop steering mirror.</p>
+</dl>
 
 <p><small>See also <a href="holography.html">photonic lanterns</a> and
 <a href="celeris.html">CELERIS</a>.</small></p>

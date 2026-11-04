@@ -17,6 +17,9 @@
 #v(0.2em)
 #line(length: 100%, stroke: 0.5pt)
 
+#v(0.1em)
+*Research interests:* computational statistical physics and inference — forward models of physical systems, simulation-based inverse problems, uncertainty quantification, and the statistical physics of learning.
+
 /* ── EDUCATION ── */
 #v(0.1em)
 #text(size: 11pt, weight: "bold")[EDUCATION]
@@ -51,16 +54,23 @@
 
 #grid(
   columns: (1fr, auto),
+  [*UCF Physics Department — Computational Soft Matter, Undergraduate Researcher*], [Fall 2026 – Present]
+)
+#grid(columns: (1fr,), [_Supervisor: Dr. Aniket Bhattacharya_])
+- Developing a dressed (distorted-wave) Born theory of light scattering from core–corona particles — a dense core with a soft polymer brush, the regime where plain Born ignores the core's field, layered Mie needs a round shell, and DDA is too slow to run over many MD frames. The core is treated exactly and each brush element to first order, driven by the core's near field and radiating back through it by reciprocity. The theory reduces to the Debye equation at zero core contrast.
+- Validated against exact solutions: coated-sphere Mie for round shells (dressed $<$#h(0.1em)1% error vs. 5–60% for plain Born, scaling with shell contrast as a first-order theory should) and an exact coupled-dipole model of asymmetric Janus coronas, orientation-averaged (0.1–0.3% vs. 7–20%). Showed that at leading order the orientation-averaged signal sees only the radial corona profile (Janus/full = 0.49–0.50), and that depolarized scattering arises only through the core's field.
+- Built point-coordinate Debye-equation scattering code and accompanying theory notes for computing $I(q)$ from molecular-dynamics trajectories (form factors, Guinier/Porod/Kratky analysis, polydispersity, Percus–Yevick structure factors), and mapped where Rayleigh, Born, anomalous-diffraction and geometric-optics approximations fail against exact Mie theory.
+
+#v(0.15em)
+#grid(
+  columns: (1fr, auto),
   [*#link("https://creol.ucf.edu/astrophotonics/")[#text(fill: lc)[#underline[UCF Astrophotonics Lab]]], CREOL — Undergraduate Researcher*], [August 2025 – Present]
 )
 #grid(columns: (1fr,), [_Supervisor: Dr. Stephen Eikenberry_])
-- Measured the wavelength-dependent complex transfer matrix of a photonic lantern by #link("https://github.com/jeebuscrossaint/digital-holography-automation")[#text(fill: lc)[#underline[off-axis digital holography]]], extending Dobias et al., _Opt. Express_ *34*(9), 17217 (2026). Aligned the interferometric bench and acquired holograms of the multimode output for each input port across the C-band (1525–1575 nm), recovering full amplitude and phase — one row of the transfer matrix per measurement.
-- Implemented the phase-retrieval and mode-decomposition analysis: FFT sideband isolation and demodulation, Butterworth low-pass, joint numerical optimization of mode-field diameter, defocus quadratic phase and field position, then decomposition onto the LP basis to recover complex modal amplitude and phase.
-- Produced the per-port reconstruction-fidelity characterization for 6- and 7-port lanterns, reaching #sym.approx#h(0.1em)98% fidelity $|⟨E_"rec", E_"sim"⟩|^2$ against simulated fields.
-- Automated the four-instrument acquisition chain — tunable laser, InGaAs camera, fiber switch, and motorized polarization control — so a complete all-port × C-band sweep runs unattended, with polarization optimized in-loop for peak fringe contrast and saturated frames rejected, reducing a full dataset from days of manual bench time to a single hands-off run.
-- Own the telescope-node software for #link("https://creol.ucf.edu/astrophotonics/creol-astrophotonics-polyoculus/")[#text(fill: lc)[#underline[PolyOculus]]], an astronomical instrument program building photometric observing capability from a networked array of 8 telescopes, each driven by a Jetson Nano.
-- Brought the nodes up on mainline Linux 7.1 and Arch Linux ARM, replacing NVIDIA's end-of-life Ubuntu 18.04 image: traced boot failures to an SD-card regulator behind a modular Tegra I2C driver, U-Boot's 14 MiB initramfs load window, and missing Tegra PWM/host1x drivers, and built a kernel that boots with no initramfs. Any node rebuilds from the repository in about 15 minutes (Ansible).
-- Wrote centroid-based autoguiding from the DMK guide camera to INDI mount guide pulses, cutting simulated tracking error from 3.01″ to 0.29″ RMS, and closed-loop piezo fast-steering-mirror control that holds a laser spot to 0.2 px.
+- Recovering the wavelength-dependent complex transfer matrix of a photonic lantern — an inverse problem from interferograms to modal amplitudes and phases — by #link("https://github.com/jeebuscrossaint/digital-holography-automation")[#text(fill: lc)[#underline[off-axis digital holography]]], extending Dobias et al., _Opt. Express_ *34*(9), 17217 (2026). Each input port across the C-band (1525–1575 nm) yields one row of the matrix.
+- Implemented the reconstruction: FFT sideband isolation and demodulation, then joint numerical optimization of mode-field diameter, defocus phase and field position, and decomposition onto the LP basis. Reconstruction fidelity $|⟨E_"rec", E_"sim"⟩|^2$ of 97.2 ± 0.5% on a 51-frame single-port C-band sweep and 92.7 ± 1.7% on a 7-port sweep acquired by Rumana Akhter with this software; reproduced the lab's prior 19-port analysis (96.68 ± 1.58% over 969 frames, vs. 96.89% from the original run) in 65 s with 8 processes. Diagnosed where a single-axis 8-mode basis stops describing the device.
+- Automated the four-instrument acquisition chain (tunable laser, InGaAs camera, fiber switch, motorized polarization control) with in-loop polarization optimization and saturation rejection, turning days of manual bench time into one unattended all-port × C-band sweep.
+- Own the telescope-node software for #link("https://creol.ucf.edu/astrophotonics/creol-astrophotonics-polyoculus/")[#text(fill: lc)[#underline[PolyOculus]]], a networked array of 8 telescopes on Jetson Nanos: brought the nodes up on mainline Linux, wrote centroid-based autoguiding (simulated tracking error 3.01″ → 0.29″ RMS) and closed-loop fast-steering-mirror control holding a laser spot to 0.2 px.
 
 #v(0.15em)
 #grid(
@@ -68,7 +78,7 @@
   [*UCF Physics Department — Undergraduate Research Assistant*], [March 2026 – Present]
 )
 #grid(columns: (1fr,), [_Physics Education Research — Dr. Zhongzhou Chen (NSF Award 2421299; Gates Foundation INV-076932)_])
-- Research on automated assessment generation for introductory physics instruction: built #link("https://github.com/jeebuscrossaint/estela")[#text(fill: lc)[#underline[ESTELA]]], a system producing multi-version isomorphic exams from structured problem banks, and an agentic generation–evaluation pipeline that iteratively drafts and validates new problems against instructor criteria.
+- Research on automated assessment generation for introductory physics instruction: built #link("https://github.com/jeebuscrossaint/estela")[#text(fill: lc)[#underline[ESTELA]]], a system producing multi-version isomorphic exams from structured problem banks, and a generation pipeline for new problems. Pilot runs showed generated answer keys contradicting their own questions, which the language-model reviewer missed; replaced its verdict with a deterministic check that derives the correct answer from the problem and rejects any draft that disagrees.
 - Materials authored for the project are in use by external adopters following a faculty workshop. Manuscript in preparation.
 
 #v(0.15em)
@@ -160,19 +170,17 @@ Wilkes Honors College Undergraduate Research Symposium, Florida Atlantic Univers
 
 #grid(
   columns: (1fr, auto),
-  [*#link("https://github.com/jeebuscrossaint/CELERIS")[#text(fill: lc)[#underline[CELERIS]]] — Metalens Design Pipeline & From-Scratch RCWA Solver*], [2026]
+  [*#link("https://stardust.apatel.co")[#text(fill: lc)[#underline[Stardust]]] — Bayesian Orbit Inference and Archival Recovery of Near-Earth Asteroids*], [October 2026]
 )
-- From-scratch solver for Maxwell's equations in periodic subwavelength structures via rigorous coupled-wave analysis / the Fourier modal method: 1D TE/TM multilayer gratings with Li/Liu–Fan inverse-rule factorization, full 2D-vectorial $P dot Q$ formulation for biperiodic nanopillar arrays, and stable Redheffer scattering-matrix layer recursion.
-- Validated every layer of the stack against closed-form physics, an independent method, or energy conservation: RCWA vs. transfer-matrix method to 1e-6, multilayer S-matrix to 1e-15, 2D→1D degenerate reduction to 5e-12, $Sigma$(diffraction efficiency) = 1.000000, and diffraction-limited designed focal spots at FWHM = $lambda f \/ D$. Independently cross-validated against the grcwa and Stanford S#super[4] solvers (#sym.approx#h(0.1em)1e-7) and reproduces canonical published metalenses (Khorasaninejad et al., _Science_ 2016; Chen et al., _Nat. Nanotechnol._ 2018).
-- Implemented the physical design and analysis capability standalone RCWA kernels lack: Sellmeier and tabulated $n,k$ dispersion, meta-atom library sweeps with automatic etch-depth selection for full-2#sym.pi phase coverage, gradient-based (Adam) inverse design, Pancharatnam–Berry geometric-phase and polarization-multiplexed lenses exploiting form birefringence (reporting per-polarization RMS phase and focal isolation in dB), plus Strehl, Zernike wavefront, MTF, chromatic focal shift, through-focus caustic, and fabrication-tolerance Monte-Carlo analysis with fabrication-ready GDSII export.
-- Accelerated Rayleigh–Sommerfeld far-field propagation as a CUDA kernel, benchmarked against the project's own optimized 16-core CPU path: 4.8–5.8#sym.times at 92k pillars, agreeing to machine precision, with automatic CPU fallback. Diagnosed the kernel as memory-bound from the speedup's decline with grid size. C++23/CUDA, with Python bindings and a native desktop GUI. _Sole-author manuscript in preparation (Computer Physics Communications)._
+- Propagates orbit uncertainty forward to find an asteroid where no one looked: starting from only the sightings that existed 4 days after discovery, a batched GPU N-body integrator in PyTorch (DE440 perturbers, solar relativity; 100,000 orbit samples × 1 year in 23 s) draws from the orbit-determination uncertainty and projects that distribution onto years of pre-discovery ZTF images, which a 1.9M-parameter U-Net (trained on 4,000 real cutouts) and a classic streak filter then search.
+- Blind backtest on 72 asteroids once on NASA's Sentry impact-risk list: 167 verified, never-connected sightings of 22, tightening their orbits up to 52× (median 7.1×); frozen held-out rounds recovered 16 of 50. Live on 235 asteroids on today's Sentry list: 202 never-reported pre-discovery sightings of 23, each found independently by both detectors. The U-Net finds 57.5% of asteroids at the camera's limit, where the streak filter finds none. Validated against JPL on 2024 YR4 (2032 Earth miss 279,443 km vs. JPL's 278,333 km).
 
 #grid(
   columns: (1fr, auto),
-  [*#link("https://stardust.apatel.co")[#text(fill: lc)[#underline[Stardust]]] — Archival Recovery of Near-Earth Asteroids*], [October 2026]
+  [*#link("https://github.com/jeebuscrossaint/CELERIS")[#text(fill: lc)[#underline[CELERIS]]] — From-Scratch RCWA Solver & Metalens Inverse Design*], [2026]
 )
-- Built the orbit and detection pipeline: from only the sightings that existed 4 days after discovery, a batched GPU N-body integrator in PyTorch (DE440 perturbers, solar relativity; 100,000 clones × 1 year in 23 s) samples the orbit uncertainty and projects it onto years of pre-discovery ZTF images, searched by a 1.9M-parameter U-Net trained on 4,000 real cutouts and a classic streak filter.
-- Blind backtest on 72 asteroids once on NASA's Sentry impact-risk list: 167 verified, never-connected sightings of 22, tightening their orbits up to 52× (median 7.1×); a frozen held-out round recovered 16 of 50. The U-Net finds 57.5% of asteroids at the camera's limit, where the streak filter finds none. Validated against JPL on 2024 YR4 (2032 Earth miss 279,443 km versus JPL's 278,333 km).
+- Solver for Maxwell's equations in periodic subwavelength structures (rigorous coupled-wave analysis: Li/Liu–Fan factorization, 2D-vectorial $P dot Q$ formulation, Redheffer scattering-matrix recursion), validated layer by layer against closed-form physics, independent methods and energy conservation (S-matrix to 1e-14, $Sigma$ efficiency = 1.000000), cross-validated against the grcwa and Stanford S#super[4] solvers (TE to #sym.approx#h(0.1em)1e-7), and reproducing canonical published metalenses (Khorasaninejad et al., _Science_ 2016; Chen et al., _Nat. Nanotechnol._ 2018).
+- Gradient-based (Adam) inverse design of metalenses, with fabrication-tolerance Monte-Carlo analysis and a CUDA far-field kernel #sym.tilde#h(0.1em)120–190#sym.times faster than the multithreaded CPU path (laptop RTX 4070). C++23/CUDA with Python bindings. v1.0.0 archived on Zenodo (#link("https://doi.org/10.5281/zenodo.21891345")[#text(fill: lc)[#underline[doi:10.5281/zenodo.21891345]]]); sole-author JOSS submission planned for early 2027.
 
 /* ── SKILLS ── */
 #v(0.2em)
@@ -181,9 +189,11 @@ Wilkes Honors College Undergraduate Research Symposium, Florida Atlantic Univers
 #text(size: 11pt, weight: "bold")[TECHNICAL SKILLS]
 #v(0.1em)
 
-*Instrumentation:* GPIB/VISA, RS-232, INDI, GigE Vision camera acquisition, tunable IR laser control, motorized polarization control, interferometric alignment, FITS & GDSII data formats
+*Computational Physics:* Monte Carlo uncertainty propagation, N-body integration, inverse problems & phase retrieval, scattering theory (Mie, Born/distorted-wave Born, coupled-dipole, Debye equation), electromagnetic simulation (RCWA), GPU/CUDA acceleration
 
-*Scientific Computing:* FFT & signal processing, phase retrieval & modal decomposition, electromagnetic simulation (RCWA), GPU/CUDA acceleration, NumPy, SciPy
+*Machine Learning & Data:* PyTorch, convolutional networks (U-Net), NumPy, SciPy, FFT & signal processing
+
+*Instrumentation:* interferometric alignment, tunable IR laser and motorized polarization control, GPIB/VISA, INDI, GigE Vision cameras, FITS & GDSII formats
 
 *Programming Languages:* C/C++, CUDA, Python, Shell (Fish, Bash, tcsh), LaTeX/Typst
 
@@ -209,6 +219,10 @@ Wilkes Honors College Undergraduate Research Symposium, Florida Atlantic Univers
 #text(size: 11pt, weight: "bold")[HONORS & AWARDS]
 #v(0.1em)
 
+#grid(
+  columns: (1fr, auto),
+  [UCF institutional nominee — Barry Goldwater Scholarship and Astronaut Scholarship], [2026 – 2027]
+)
 #grid(
   columns: (1fr, auto),
   [President's Honor Roll, University of Central Florida (Fall 2025, Spring 2026)], [2025 – 2026]

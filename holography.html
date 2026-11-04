@@ -61,7 +61,9 @@ recovering full amplitude and phase, one row of the transfer matrix per measurem
 <p>I implemented the phase-retrieval and mode-decomposition pipeline: FFT sideband isolation and
 demodulation, a Butterworth low-pass, then joint numerical optimisation of mode-field diameter,
 defocus quadratic phase and field position. The recovered field is decomposed onto the LP basis
-to give complex modal amplitude and phase.</p>
+to give complex modal amplitude and phase. On the lab's 19-port archive it reproduces the prior
+analysis — 96.68 ± 1.58% over 969 frames, against 96.89% from the original run — in 65 s with
+8 processes.</p>
 </section>
 <section>
 <h3>Automation</h3>
@@ -73,12 +75,13 @@ rejected as they arrive. A full sweep used to take days of manual bench time.</p
 <section>
 <h2>Results</h2>
 <dl>
-<dt>98%
-<dd><p>Reconstruction fidelity against simulated fields.</p>
+<dt>97.2%
+<dd><p>Reconstruction fidelity against simulated fields, ± 0.5%, on a 51-frame single-port
+C-band sweep.</p>
 <dt>50 nm
 <dd><p>C-band sweep, 1525–1575 nm, per input port.</p>
-<dt>6 &amp; 7
-<dd><p>Port lanterns fully characterized.</p>
+<dt>92.7%
+<dd><p>Fidelity, ± 1.7%, on a 7-port sweep acquired by Rumana Akhter with this software.</p>
 <dt>4
 <dd><p>Instruments automated into one unattended run.</p>
 </dl>

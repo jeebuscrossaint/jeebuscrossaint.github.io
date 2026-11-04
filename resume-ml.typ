@@ -44,7 +44,7 @@
   [August 2025 – Present],
 )
 #sub[Supervisor: Dr. Stephen Eikenberry]
-- Inference on noisy experimental data: FFT demodulation, filtering, and joint nonlinear optimization over three coupled parameters to recover complex amplitude and phase from raw interferograms, validated at #sym.approx#h(0.1em)98% fidelity against simulated ground truth (NumPy/SciPy).
+- Inference on noisy experimental data: FFT demodulation, filtering, and joint nonlinear optimization over three coupled parameters to recover complex amplitude and phase from raw interferograms, validated at 97.2 ± 0.5% (single port) and 92.7 ± 1.7% (7-port) fidelity against simulated ground truth (NumPy/SciPy).
 - Built the acquisition system that produces the data — four instruments driven as one experiment, with in-loop objective optimization and automatic bad-frame rejection, turning days of manual collection into a single unattended run.
 - Brought up mainline Linux 7.1 and Arch Linux ARM on the #lnk("https://creol.ucf.edu/astrophotonics/creol-astrophotonics-polyoculus/")[PolyOculus] telescope array's eight Jetson Nano nodes, replacing NVIDIA's end-of-life Ubuntu 18.04 image: traced boot failures to an SD-card regulator behind a modular Tegra I2C driver, U-Boot's 14 MiB initramfs load window, and missing Tegra PWM/host1x drivers, and built a kernel that boots with no initramfs. Any node rebuilds in about 15 minutes (Ansible).
 - Wrote the node control software: centroid-based autoguiding from a USB3 guide camera (driven through its vendor UVC extension unit for 1 µs exposure control) to INDI mount guide pulses, cutting simulated tracking error from 3.01″ to 0.29″ RMS, plus a closed-loop piezo steering mirror that holds a laser spot to 0.2 px.
@@ -54,7 +54,7 @@
   [*#lnk("https://github.com/jeebuscrossaint/CELERIS")[CELERIS]* — GPU-accelerated numerical solver. C++23, CUDA, Python],
   [2026],
 )
-- Wrote a Maxwell solver and design pipeline from scratch, including a CUDA kernel benchmarked at 4.8–5.8#sym.times over the project's own optimized 16-core CPU path at 92k elements and diagnosed as memory-bound from the way the speedup declined with problem size. Gradient-based (Adam) optimization over high-dimensional design parameters; Monte-Carlo tolerance analysis. _Sole-author manuscript in preparation._
+- Wrote a Maxwell solver and design pipeline from scratch, including a CUDA kernel #sym.tilde#h(0.1em)120–190#sym.times faster than the project's own multithreaded CPU path (laptop RTX 4070), with single- and double-precision results agreeing to $<=$#h(0.1em)4.2e-5. Gradient-based (Adam) optimization over high-dimensional design parameters; Monte-Carlo tolerance analysis. v1.0.0 on Zenodo; sole-author JOSS submission planned for early 2027.
 #entry(
   [*#lnk("https://stardust.apatel.co")[Stardust]* — finding new near-Earth asteroids in archival sky-survey images. PyTorch, CUDA, Python],
   [October 2026],

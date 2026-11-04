@@ -51,11 +51,11 @@
 #v(-0.5em)
 - Built a from-scratch solver for Maxwell's equations in periodic subwavelength structures via rigorous coupled-wave analysis: 1D TE/TM gratings with Li/Liu–Fan inverse-rule factorization, full 2D-vectorial formulation for biperiodic arrays, and stable Redheffer scattering-matrix recursion.
 #v(-0.35em)
-- Validated every layer of the stack against closed-form physics, an independent method, or energy conservation — RCWA vs. transfer-matrix to 1e-6, multilayer S-matrix to 1e-15, 2D#sym.arrow.r 1D degenerate reduction to 5e-12, summed diffraction efficiency 1.000000. Independently cross-validated against the grcwa and Stanford S#super[4] solvers to #sym.approx#h(0.1em)1e-7 and reproduces canonical published metalenses (Khorasaninejad et al., _Science_ 2016; Chen et al., _Nat. Nanotechnol._ 2018).
+- Validated every layer of the stack against closed-form physics, an independent method, or energy conservation — RCWA vs. transfer-matrix to 1e-6, multilayer S-matrix to 1e-14, 2D#sym.arrow.r 1D reduction (TE and TM) to $<$#h(0.1em)1e-10, summed diffraction efficiency 1.000000. Independently cross-validated against the grcwa and Stanford S#super[4] solvers (TE to #sym.approx#h(0.1em)1e-7) and reproduces canonical published metalenses (Khorasaninejad et al., _Science_ 2016; Chen et al., _Nat. Nanotechnol._ 2018).
 #v(-0.35em)
 - Gradient-based (Adam) inverse design over meta-atom parameter sweeps; Monte-Carlo fabrication-tolerance analysis; Strehl, Zernike wavefront, MTF and chromatic-focal-shift analysis battery.
 #v(-0.35em)
-- Accelerated Rayleigh–Sommerfeld far-field propagation as a CUDA kernel, benchmarked against the project's own optimized 16-core CPU path: 4.8–5.8#sym.times at 92k pillars, agreeing to machine precision. Diagnosed the kernel as memory-bound from the speedup's decline with grid size. C++23/CUDA with Python bindings. _Sole-author manuscript in preparation (Computer Physics Communications)._
+- Accelerated Rayleigh–Sommerfeld far-field propagation as a CUDA kernel, #sym.tilde#h(0.1em)120–190#sym.times faster than the project's own multithreaded CPU path (laptop RTX 4070), with single- and double-precision PSFs agreeing to $<=$#h(0.1em)4.2e-5. C++23/CUDA with Python bindings. v1.0.0 archived on Zenodo; sole-author JOSS submission planned for early 2027.
 
 #v(-0.2em)
 #grid(
@@ -75,7 +75,7 @@
 #v(-0.4em)
 - Measuring the wavelength-dependent complex transfer matrix of a photonic lantern by off-axis digital holography: align the interferometric bench and acquire holograms of the multimode output for each input port across the C-band (1525–1575 nm), recovering full amplitude and phase.
 #v(-0.35em)
-- Implemented the #link("https://github.com/jeebuscrossaint/digital-holography-automation")[#text(fill: lc)[#underline[phase-retrieval and mode-decomposition analysis]]]: FFT sideband isolation and demodulation, Butterworth low-pass, joint numerical optimization of mode-field diameter, defocus quadratic phase and field position, then decomposition onto the LP basis. Produced the per-port reconstruction-fidelity characterization for 6- and 7-port lanterns at #sym.approx#h(0.1em)98% fidelity against simulated fields.
+- Implemented the #link("https://github.com/jeebuscrossaint/digital-holography-automation")[#text(fill: lc)[#underline[phase-retrieval and mode-decomposition analysis]]]: FFT sideband isolation and demodulation, Butterworth low-pass, joint numerical optimization of mode-field diameter, defocus quadratic phase and field position, then decomposition onto the LP basis. Fidelity 97.2 ± 0.5% (51-frame single-port sweep) and 92.7 ± 1.7% (7-port sweep acquired by Rumana Akhter with this software); reproduced the lab's 19-port archive at 96.68 ± 1.58% over 969 frames (original run: 96.89%) in 65 s with 8 processes.
 #v(-0.35em)
 - Automated the four-instrument acquisition chain (HP 8168E tunable IR laser, Xenics Bobcat 320 InGaAs camera, DiCon GP700 fiber switch, Thorlabs MPC320 polarization control) over GPIB/VISA, RS-232 and GigE Vision, so a complete all-port #sym.times C-band sweep runs unattended with in-loop polarization optimization and saturated-frame rejection — reducing a full dataset from days of manual bench time to a single hands-off run.
 #v(-0.35em)
