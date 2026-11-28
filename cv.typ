@@ -56,6 +56,7 @@
 /* ── PUBLICATIONS & PRESENTATIONS ── */
 #section[PUBLICATIONS & PRESENTATIONS]
 
+- S. S. Eikenberry et al. (incl. *A. Patel*), "#ln("https://spie.org/photonics-west/presentation/Sub-diffraction-imaging-and-precision-wavefront-sensing-with-photonic-lanterns/14472-7")[Sub-diffraction imaging and precision wavefront sensing with photonic lanterns]," Photonic Instrumentation Engineering XIV, SPIE Photonics West, San Francisco, paper 14472-7, 1 February 2027 (accepted).
 - *A. Patel*, #ln("https://github.com/jeebuscrossaint/CELERIS")[CELERIS]: rigorous coupled-wave analysis engine for metalens design, v1.0.0. Software, Zenodo (2026), #ln("https://doi.org/10.5281/zenodo.21891345")[doi:10.5281/zenodo.21891345]. Sole-author _Journal of Open Source Software_ paper to be submitted December 2026.
 - J. M. Pindell, *A. Patel*, et al. (6 authors), "#ln("https://apatel.co/ai-safety.pdf")[Assessing the Efficacy of AI Detectors and Countermeasures in Generative AI]." Technical report, Wilkes Honors College, Florida Atlantic University (2025). Presented at the Wilkes Honors College Undergraduate Research Symposium, April 2025.
 
