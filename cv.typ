@@ -40,7 +40,7 @@
   column-gutter: 1em,
   [*University of Central Florida*], [*Undergraduate Student*], [*4.00 GPA*]
 )
-#entry([B.S. in Physics (Optics & Lasers) and Mathematics, Computer Science Minor (43 credit hours)], [August 2025 – Present])
+#entry([B.S. in Physics (Optics & Lasers) and Mathematics, Computer Science Minor (43 credit hours)], [August 2025 – May 2029 (expected)])
 
 #v(0.1em)
 #entry([*Florida Atlantic University*], [*3.66 GPA*])
@@ -49,7 +49,6 @@
 /* ── HONORS ── */
 #section[HONORS & AWARDS]
 
-#entry([UCF institutional nominee — Barry Goldwater Scholarship and Astronaut Scholarship], [2026 – 2027])
 #entry([Florida Bright Futures — Florida Academic Scholars (highest tier; 100% tuition)], [2025])
 #entry([1st Place, Night Hacks Hackathon — UniUtils (course schedule generator & classroom finder)], [2023])
 
