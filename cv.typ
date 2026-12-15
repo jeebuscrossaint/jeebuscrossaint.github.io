@@ -64,9 +64,9 @@
 #section[RESEARCH EXPERIENCE]
 
 #entry([*#ln("https://stardust.apatel.co")[Stardust] — Bayesian Orbit Inference and Archival Recovery of Near-Earth Asteroids (independent)*], [October 2026 – Present])
-- Built a batched GPU N-body integrator in PyTorch (DE440 perturbers, solar relativity; 10#super[5] orbits × 1 yr in 23 s) that projects an asteroid's orbit posterior from its first 4 days of sightings onto years of pre-discovery ZTF images, searched by a 1.9M-parameter U-Net and a streak matched filter; non-detections reweight the posterior. Matches JPL's 2024 YR4 2032 miss distance to 0.4%.
-- Backtest on 72 asteroids once on NASA's Sentry impact-risk list: 167 verified, never-connected sightings of 22, tightening their orbits up to 52× (median 7.1×). Found 202 unreported sightings of 23 asteroids still on Sentry; recovered 2025 FP10 6.3 years before its discovery. At the camera's limit the U-Net finds 57.5% of asteroids, where the matched filter finds none.
-- Planning a pre-registered blind study for _AJ_ (injection-tested completeness, decoy-calibrated false-discovery control) and the first census of ZTF asteroid detections never reported to the MPC; MPC submissions under ZTF review.
+- Designed and validated, with AI-assisted coding (Claude), a batched GPU N-body integrator in PyTorch (DE440 perturbers, solar relativity; 10#super[5] orbits × 1 yr in 23 s) that projects an asteroid's orbit posterior from its first 4 days of sightings onto years of pre-discovery ZTF images, searched by a 1.9M-parameter U-Net and a streak matched filter; non-detections reweight the posterior. Matches JPL's 2024 YR4 2032 miss distance to 0.4%.
+- Backtest on 72 asteroids once on NASA's Sentry impact-risk list: 167 verified sightings of 22 missing from the MPC when found, tightening their orbits up to 52× (median 7.1×). Found 202 unreported sightings of 23 asteroids on Sentry (as of October 2026); recovered 2025 FP10 6.3 years before its discovery.
+- Planning a fully blind rerun for _AJ_ with rules frozen in advance (injection-tested completeness, decoy-calibrated false-discovery control) and the first census of ZTF asteroid detections never reported to the MPC; MPC submitter verification requested.
 
 #v(0.15em)
 #entry([*#ln("https://creol.ucf.edu/astrophotonics/")[UCF Astrophotonics Lab], CREOL — Undergraduate Researcher*], [September 2025 – Present])
