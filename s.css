@@ -126,10 +126,11 @@ dl.log li i{color:var(--d)}
    contact and writing on the right; work itself runs in two columns. */
 main.home{display:grid;gap:3rem;align-items:start}
 main.home h2{margin-top:0}
+.side{display:grid;gap:3.5rem;align-content:start}
 @media(min-width:64rem){
-main.home{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:3.5rem clamp(3rem,6vw,6rem)}
+main.home{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:3.5rem clamp(3rem,6vw,6rem)}
 #lede,#work{grid-column:1}
-#writing{grid-column:2;grid-row:1/span 2}
+.side{grid-column:2;grid-row:1/span 2}
 #work ul.w{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2.5rem;max-width:none}
 #work ul.w li{margin:0}
 }
@@ -180,3 +181,28 @@ section li,section dt,section dd,section figure,section pre,section table{break-
 section>:first-child,section>article>:first-child{margin-top:0}
 section>:last-child{margin-bottom:0}
 }
+
+/* home, under the writing: the site's own Nutrition Facts panel, after the badges
+   late-'90s home pages wore, drawn in the site's ink instead of the printed label's:
+   hairlines between rows, thick bars above "Amount Per Serving" and under the macros.
+   No italics anywhere in it, so the home page never pulls the italic font. */
+#nf{--nr:var(--fg);width:min(100%,19rem);border:1px solid var(--nr);padding:.3rem .5rem .5rem;
+font:.75rem/1.35 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+#nf h2{font:600 2.65rem/1 var(--sans);letter-spacing:-.035em;text-transform:none;color:var(--fg);
+margin:0 0 .2rem;white-space:nowrap}
+#nf p{margin:0;max-width:none;border-top:1px solid var(--nr);padding:.12rem 0}
+#nf h2+p{padding:.2rem 0 .3rem}
+#nf i{font-style:normal;color:var(--d)}
+#nf .k{border-top:.6rem solid var(--nr);font-weight:600;font-size:.6875rem;padding-top:.15rem}
+#nf .cal{font-size:.8125rem}
+#nf .dv{border-top:.3rem solid var(--nr);text-align:right;font-size:.6875rem}
+#nf p>span{float:right}
+#nf .cal>span{font-size:.75rem}
+#nf .in{padding-left:1rem}
+#nf .pro{border-bottom:.6rem solid var(--nr);padding-bottom:.15rem}
+#nf .vit{display:flex;justify-content:space-between;gap:.75rem}
+#nf .pro+.vit{border-top:0}
+#nf .vit>span{float:none}
+#nf .fn{border-top:.3rem solid var(--nr);font-size:.6875rem;line-height:1.4;padding-top:.3rem;color:var(--d)}
+#nf .fn+.fn{border-top-width:1px}
+#nf .fn b{color:var(--fg)}
