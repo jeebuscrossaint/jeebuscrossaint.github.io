@@ -38,9 +38,9 @@
 #grid(
   columns: (1fr, auto, auto),
   column-gutter: 1em,
-  [*University of Central Florida*], [*Undergraduate Student*], [*4.00 GPA*]
+  [*University of Central Florida*], [*Undergraduate Student*], [*3.95 GPA*]
 )
-#entry([B.S. in Physics (Optics & Lasers) and Mathematics, Computer Science Minor (43 credit hours)], [August 2025 – May 2029 (expected)])
+#entry([B.S. in Physics (Optics & Lasers) and Mathematics, Computer Science Minor (57 credit hours)], [August 2025 – May 2029 (expected)])
 
 #v(0.1em)
 #entry([*Florida Atlantic University*], [*3.66 GPA*])

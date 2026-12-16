@@ -21,7 +21,7 @@
 #grid(
   columns: (1fr, auto, auto),
   column-gutter: 1em,
-  [*University of Central Florida*], [*Undergraduate Student*], [*4.00 GPA*]
+  [*University of Central Florida*], [*Undergraduate Student*], [*3.95 GPA*]
 )
 #v(-0.5em)
 #grid(

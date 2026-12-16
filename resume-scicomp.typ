@@ -8,7 +8,7 @@
 
 #sect[EDUCATION]
 #school(
-  [University of Central Florida], [Undergraduate Student], [4.00 GPA],
+  [University of Central Florida], [Undergraduate Student], [3.95 GPA],
   [B.S. Physics (Optics & Lasers) and Mathematics, Computer Science minor],
   [August 2025 – Expected May 2029],
 )
